@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Patrick Vu — Automation Systems Engineering</title>
-  <meta name="description" content="Patrick Vu is a first-year Automation Systems Engineering Technology student at McMaster University who builds rooted Android tools, Linux kernel fixes, local AI setups, and software that talks to real hardware.">
+  <meta name="description" content="Patrick Vu is a first-year Automation Systems Engineering Technology co-op student at McMaster University who ports Linux kernels to phones, runs a remote Android recovery service, and builds rooted Android tools and local AI setups. Open to co-op and small contracts.">
   <meta name="theme-color" content="#14100D">
   <meta name="color-scheme" content="dark">
 
@@ -65,6 +65,7 @@
     <nav aria-label="Primary">
       <ul class="nav-links">
         <li><a href="#work" data-nav-link>Work</a></li>
+        <li><a href="#available" data-nav-link>Hire</a></li>
         <li><a href="#about" data-nav-link>About</a></li>
         <li><a href="#skills" data-nav-link>Skills</a></li>
         <li><a href="#contact" data-nav-link>Contact</a></li>
@@ -81,7 +82,7 @@
       <div class="hero-top">
         <p class="mono hero-kicker" data-intro>
           <span class="dot-live" aria-hidden="true"></span>
-          Open to co-op &amp; internships
+          Open to co-op &amp; contract work
         </p>
         <p class="mono hero-time" data-intro>
           Ontario, Canada <span class="sep">/</span> <time data-clock>--:--</time>
@@ -109,8 +110,8 @@
       <p class="mono label"><span>00</span> Prologue</p>
       <p class="prologue-text" data-scrub-words>
         I'm a first-year <em>Automation Systems Engineering Technology</em> student at McMaster University.
-        I build rooted Android tools, fix Linux kernels, run local AI on modest hardware,
-        and make software talk to <em>real hardware.</em>
+        I port Linux kernels to phones, run a remote phone recovery service, build rooted Android tools,
+        set up local AI on modest hardware, and make software talk to <em>real hardware.</em>
       </p>
     </section>
 
@@ -124,22 +125,82 @@
         </h2>
       </header>
 
-      <!-- Chapter 01 — USB Input Bridge -->
-      <article class="chapter chapter-featured" id="project-usb">
+      <!-- Chapter 01 — Note9 Linux 6.12 port -->
+      <article class="chapter" id="project-note9">
         <div class="chapter-index mono" aria-hidden="true">
           <span class="chapter-num">01</span>
+          <span class="chapter-cat">Linux · Kernel bring-up</span>
+        </div>
+        <div class="chapter-main">
+          <h3 class="chapter-title" data-reveal>Linux 6.12 on the Galaxy Note9 <span class="status mono">Experimental</span></h3>
+          <p class="chapter-desc" data-reveal>
+            A port of Android Common Kernel 6.12 (android16-6.12) to the Samsung Galaxy Note9 (Exynos 9810),
+            a phone whose Android builds run on Linux 4.9. On the 6.12 kernel, LineageOS 23 boots to the
+            home screen on real hardware.
+          </p>
+          <ul class="chapter-points" data-reveal>
+            <li>Working on the phone: display through the SysMMU, the Mali-G72 GPU rendering the Android UI, touch, and BCM4361 Wi-Fi on 2.4 and 5 GHz. Bluetooth works on a feature branch.</li>
+            <li>CPU frequency scaling, EAS, thermal and memory-bus devfreq. In the project's benchmark, CPU speed matches or beats the 4.9 kernel.</li>
+            <li>Boots from the recovery partition through a uniLoader-based shim and a ROM-in-RAM initramfs, so testing never writes to the phone's storage.</li>
+            <li>Not done yet: sound output, suspend to RAM, and writable <span class="mono">/data</span>. A public status page tracks what works.</li>
+          </ul>
+          <ul class="tags" data-reveal aria-label="Technologies">
+            <li>Linux 6.12</li><li>Device tree</li><li>Exynos 9810</li><li>Mali GPU</li><li>Clang / LLVM</li>
+          </ul>
+          <div class="chapter-links" data-reveal>
+            <a class="link-arrow" href="https://github.com/dotcomdomain/crownlte-linux-6.12" target="_blank" rel="noopener noreferrer">Kernel <span aria-hidden="true">↗</span></a>
+            <a class="link-arrow" href="https://github.com/dotcomdomain/crownlte-port-notes/blob/main/STATUS.md" target="_blank" rel="noopener noreferrer">Status <span aria-hidden="true">↗</span></a>
+            <a class="link-arrow" href="https://github.com/dotcomdomain/crownlte-boot-shim" target="_blank" rel="noopener noreferrer">Boot shim <span aria-hidden="true">↗</span></a>
+            <a class="link-arrow" href="https://github.com/dotcomdomain/crownlte-rom-ram" target="_blank" rel="noopener noreferrer">ROM-in-RAM <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Chapter 02 — Bootwell -->
+      <article class="chapter" id="project-bootwell">
+        <div class="chapter-index mono" aria-hidden="true">
+          <span class="chapter-num">02</span>
+          <span class="chapter-cat">Business · Phone recovery</span>
+        </div>
+        <div class="chapter-main">
+          <h3 class="chapter-title" data-reveal>Bootwell</h3>
+          <p class="chapter-desc" data-reveal>
+            A remote Android phone recovery service I built and run. It restores phones stuck in boot loops,
+            broken by an update, or no longer starting. Customers see the diagnosis, price and data risk
+            before anything is rewritten.
+          </p>
+          <ul class="chapter-points" data-reveal>
+            <li>Remote diagnosis over USB, ADB, Fastboot and Download Mode, then restores with official, model-matched firmware.</li>
+            <li>Low-level recovery through Qualcomm EDL. One job rebuilt a destroyed partition table on a Motorola G7 Play. Another brought a Galaxy S9 with no signs of life back to stock firmware. User data was kept on both phones.</li>
+            <li>Each customer gets a private case with messaging, status, and recovery images with checksums.</li>
+            <li>Bootwell does not bypass FRP, Activation Lock, carrier locks or other ownership controls.</li>
+          </ul>
+          <ul class="tags" data-reveal aria-label="Technologies">
+            <li>Qualcomm EDL</li><li>Odin</li><li>ADB / Fastboot</li><li>Customer portal</li>
+          </ul>
+          <a class="link-arrow" data-reveal href="https://bootwell.ca" target="_blank" rel="noopener noreferrer">
+            bootwell.ca <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </article>
+
+      <!-- Chapter 03 — USB Input Bridge -->
+      <article class="chapter chapter-featured" id="project-usb">
+        <div class="chapter-index mono" aria-hidden="true">
+          <span class="chapter-num">03</span>
           <span class="chapter-cat">Android · USB HID</span>
         </div>
         <div class="chapter-main">
-          <h3 class="chapter-title" data-reveal>USB Input Bridge</h3>
+          <h3 class="chapter-title" data-reveal>USB Input Bridge <span class="status mono">v3.4.2</span></h3>
           <p class="chapter-desc" data-reveal>
             Turns a rooted Android phone into a plug-and-play USB keyboard, mouse, Windows Precision Touchpad,
             and S Pen drawing tablet. No drivers or companion software needed on the computer.
           </p>
           <ul class="chapter-points" data-reveal>
-            <li>Added S Pen input modes and Windows Precision Touchpad reports to an open-source HID client.</li>
-            <li>Handled Samsung Exynos USB gadget setup while keeping ADB working.</li>
-            <li>Built a Material 3 interface with a fullscreen touchpad, diagnostics, and tuning controls.</li>
+            <li>Extends an open-source HID client with three S Pen modes (hover, mouse, hybrid) and a Windows Precision Touchpad with full multitouch reports.</li>
+            <li>Handles Samsung Exynos USB gadget setup while keeping ADB working.</li>
+            <li>Material 3 interface with a fullscreen touchpad, diagnostics, and tuning controls.</li>
+            <li>Signed GitHub releases. Two independent F-Droid CI builds produced identical APKs, and the F-Droid submission is pending review.</li>
           </ul>
           <ul class="tags" data-reveal aria-label="Technologies">
             <li>Kotlin</li><li>Android NDK</li><li>USB HID</li><li>Material 3</li>
@@ -156,124 +217,170 @@
         </div>
       </article>
 
-      <!-- Chapter 02 — Kernel -->
+      <!-- Chapter 04 — Exynos 9810 kernel fix -->
       <article class="chapter" id="project-kernel">
         <div class="chapter-index mono" aria-hidden="true">
-          <span class="chapter-num">02</span>
-          <span class="chapter-cat">Linux · Kernel</span>
+          <span class="chapter-num">04</span>
+          <span class="chapter-cat">Linux · Kernel fix</span>
         </div>
         <div class="chapter-main">
-          <h3 class="chapter-title" data-reveal>Exynos 9810 Kernel Contribution</h3>
+          <h3 class="chapter-title" data-reveal>Exynos 9810 DisplayPort Crash Fix</h3>
           <p class="chapter-desc" data-reveal>
-            Investigated low-level hardware behaviour, isolated driver problems, and contributed a patch to the
-            open-source Linux kernel for Samsung Exynos 9810 devices.
+            Plugging an HDMI adapter into the Note9 over USB-C could reboot the phone, and the panic showed up
+            in unrelated code each time. I traced it to the DisplayPort driver freeing an EDID buffer it had
+            never allocated, which corrupted the kernel allocator.
           </p>
           <ul class="chapter-points" data-reveal>
-            <li>Diagnosed boot synchronization failures on custom kernel trees.</li>
-            <li>Validated and merged into the maintainer's repository.</li>
+            <li>Removed the invalid free, capped the EDID block count, and rejected bad cached sizes before copying.</li>
+            <li>Tested with repeated hotplugs on the phone: clean link training at 2560×1440 and no panic.</li>
+            <li>The kernel maintainer folded the fix into commit 1d23cb3c, crediting my pull request.</li>
           </ul>
           <ul class="tags" data-reveal aria-label="Technologies">
-            <li>Linux Kernel</li><li>Exynos SoC</li><li>Hardware Debugging</li>
+            <li>Linux Kernel</li><li>DisplayPort</li><li>Memory debugging</li>
           </ul>
-          <a class="link-arrow" data-reveal href="https://github.com/ExyHyperBrick/android_kernel_samsung_exynos9810/commit/1d23cb3c5f668a8ffafe775c6b1a5cdc673186d6" target="_blank" rel="noopener noreferrer">
-            Commit <span class="mono">1d23cb3c</span> <span aria-hidden="true">↗</span>
+          <div class="chapter-links" data-reveal>
+            <a class="link-arrow" href="https://github.com/ExyHyperBrick/android_kernel_samsung_exynos9810/commit/1d23cb3c5f668a8ffafe775c6b1a5cdc673186d6" target="_blank" rel="noopener noreferrer">Commit <span class="mono">1d23cb3c</span> <span aria-hidden="true">↗</span></a>
+            <a class="link-arrow" href="https://github.com/ExyHyperBrick/android_kernel_samsung_exynos9810/pull/3" target="_blank" rel="noopener noreferrer">Pull request <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Chapter 05 — Nginx Proxy Manager stream port ranges -->
+      <article class="chapter" id="project-npm">
+        <div class="chapter-index mono" aria-hidden="true">
+          <span class="chapter-num">05</span>
+          <span class="chapter-cat">Networking · Open source</span>
+        </div>
+        <div class="chapter-main">
+          <h3 class="chapter-title" data-reveal>Stream Port Ranges for Nginx Proxy Manager</h3>
+          <p class="chapter-desc" data-reveal>
+            A contribution prepared for upstream that lets TCP and UDP streams forward a whole port range
+            instead of one port per entry.
+          </p>
+          <ul class="chapter-points" data-reveal>
+            <li>Keep each port, map a range in order onto another range, or send a range to a single port.</li>
+            <li>Works with TCP, UDP, IPv4, IPv6 and the existing TCP SSL options. A database migration keeps existing entries.</li>
+            <li>Backend and frontend tests, plus a CI workflow that checks live TCP and UDP forwarding on Linux.</li>
+          </ul>
+          <ul class="tags" data-reveal aria-label="Technologies">
+            <li>Nginx</li><li>Node.js</li><li>Docker</li><li>CI</li>
+          </ul>
+          <a class="link-arrow" data-reveal href="https://github.com/dotcomdomain/nginx-proxy-manager" target="_blank" rel="noopener noreferrer">
+            View on GitHub <span aria-hidden="true">↗</span>
           </a>
         </div>
       </article>
 
-      <!-- Chapter 03 — LifeVOD -->
-      <article class="chapter" id="project-lifevod">
-        <div class="chapter-index mono" aria-hidden="true">
-          <span class="chapter-num">03</span>
-          <span class="chapter-cat">On-device AI</span>
-        </div>
-        <div class="chapter-main">
-          <h3 class="chapter-title" data-reveal>LifeVOD <span class="status mono">In development</span></h3>
-          <p class="chapter-desc" data-reveal>
-            A private, on-device Android assistant exploring continuous audio capture, local semantic memory,
-            and proactive daily planning, all without the cloud.
-          </p>
-          <ul class="chapter-points" data-reveal>
-            <li>Low-latency local speech transcription pipeline.</li>
-            <li>Semantic memory designed to stay offline and private.</li>
-          </ul>
-          <ul class="tags" data-reveal aria-label="Technologies">
-            <li>On-device AI</li><li>Transcription</li><li>Android</li><li>Local memory</li>
-          </ul>
-        </div>
-      </article>
-
-      <!-- Chapter 04 — Local AI -->
-      <article class="chapter" id="project-local-ai">
-        <div class="chapter-index mono" aria-hidden="true">
-          <span class="chapter-num">04</span>
-          <span class="chapter-cat">Edge inference</span>
-        </div>
-        <div class="chapter-main">
-          <h3 class="chapter-title" data-reveal>Local AI on Constrained Hardware</h3>
-          <p class="chapter-desc" data-reveal>
-            A self-hosted LLM inference server on older hardware, using llama.cpp and Vulkan GPU acceleration
-            to get the most tokens per second per watt.
-          </p>
-          <ul class="chapter-points" data-reveal>
-            <li>Compared 4-bit and 5-bit GGUF quantizations under memory pressure.</li>
-            <li>Balanced CPU–GPU layer offloading to avoid thermal throttling.</li>
-          </ul>
-          <ul class="tags" data-reveal aria-label="Technologies">
-            <li>llama.cpp</li><li>Vulkan</li><li>GGUF</li><li>Linux profiling</li>
-          </ul>
-        </div>
-      </article>
-
-      <!-- Chapter 05 — Factory -->
-      <article class="chapter" id="project-factory">
-        <div class="chapter-index mono" aria-hidden="true">
-          <span class="chapter-num">05</span>
-          <span class="chapter-cat">C++ · Simulation</span>
-        </div>
-        <div class="chapter-main">
-          <h3 class="chapter-title" data-reveal>Factory &amp; Logistics Simulation</h3>
-          <p class="chapter-desc" data-reveal>
-            A 2D tile-based automation game in C++ and SFML, with procedural terrain, item routing,
-            and resource processing chains.
-          </p>
-          <ul class="chapter-points" data-reveal>
-            <li>Generated levels with resource systems, textures, and game logic.</li>
-            <li>Drills, fluid pumps, furnaces, plate presses, and gear presses.</li>
-          </ul>
-          <ul class="tags" data-reveal aria-label="Technologies">
-            <li>C++</li><li>SFML</li><li>Procedural generation</li>
-          </ul>
-        </div>
-      </article>
-
-      <!-- Chapter 06 — Snake -->
-      <article class="chapter" id="project-snake">
+      <!-- Chapter 06 — Handy Whistle -->
+      <article class="chapter" id="project-handy">
         <div class="chapter-index mono" aria-hidden="true">
           <span class="chapter-num">06</span>
-          <span class="chapter-cat">Android · ARM64</span>
+          <span class="chapter-cat">Local AI · Speech</span>
         </div>
         <div class="chapter-main">
-          <h3 class="chapter-title" data-reveal>Native ARM64 Android Snake</h3>
+          <h3 class="chapter-title" data-reveal>Handy Whistle</h3>
           <p class="chapter-desc" data-reveal>
-            A native Android game compiled for 64-bit ARM to study low-overhead execution, frame pacing,
-            and app lifecycle behaviour on real devices.
+            A fork of the open-source Handy dictation app that ships one offline speech model: Cactus Compute's
+            55M-parameter Whistle, bundled in the installer so nothing is downloaded.
           </p>
           <ul class="chapter-points" data-reveal>
-            <li>Android NDK toolchain targeting the arm64-v8a ABI.</li>
-            <li>Built and tested on physical hardware.</li>
+            <li>Built a 21 MB 2-bit GGUF of the model with transcribe.cpp's tools and documented its exact source and checksum.</li>
+            <li>Installs as its own app beside the original Handy, with separate settings and shortcuts.</li>
+            <li>Cross-builds the Windows installer from Linux with cargo-xwin and Clang 20.</li>
           </ul>
           <ul class="tags" data-reveal aria-label="Technologies">
-            <li>ARM64</li><li>Android NDK</li><li>Device testing</li>
+            <li>Tauri</li><li>transcribe.cpp</li><li>GGUF</li><li>Windows cross-build</li>
+          </ul>
+          <a class="link-arrow" data-reveal href="https://github.com/dotcomdomain/Handy/blob/main/WHISTLE.md" target="_blank" rel="noopener noreferrer">
+            View on GitHub <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </article>
+
+      <!-- Chapter 07 — Luma Studio -->
+      <article class="chapter" id="project-luma">
+        <div class="chapter-index mono" aria-hidden="true">
+          <span class="chapter-num">07</span>
+          <span class="chapter-cat">Android · Media</span>
+        </div>
+        <div class="chapter-main">
+          <h3 class="chapter-title" data-reveal>Luma Studio</h3>
+          <p class="chapter-desc" data-reveal>
+            A photo and video editor for Android 10 and newer, with looks, adjustments, crop, and text,
+            drawing and media layers.
+          </p>
+          <ul class="chapter-points" data-reveal>
+            <li>Video trim, fades, and 0.5× to 2× speed with pitch kept.</li>
+            <li>Exports H.264 or HEVC through MediaCodec and OpenGL, with a shader that matches the preview's colour and timing.</li>
+            <li>Builds in Termux without Gradle. A script compares each export with the preview, block by block.</li>
+          </ul>
+          <ul class="tags" data-reveal aria-label="Technologies">
+            <li>Java</li><li>WebView</li><li>MediaCodec</li><li>OpenGL</li>
+          </ul>
+          <a class="link-arrow" data-reveal href="https://github.com/dotcomdomain/luma-studio" target="_blank" rel="noopener noreferrer">
+            View on GitHub <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </article>
+
+      <!-- Chapter 08 — Earlier projects -->
+      <article class="chapter" id="project-earlier">
+        <div class="chapter-index mono" aria-hidden="true">
+          <span class="chapter-num">08</span>
+          <span class="chapter-cat">Earlier projects</span>
+        </div>
+        <div class="chapter-main">
+          <h3 class="chapter-title" data-reveal>Smaller builds</h3>
+          <ul class="chapter-points" data-reveal>
+            <li><strong>LifeVOD</strong> (in development): a private, on-device Android assistant for local transcription, memory and daily planning.</li>
+            <li><strong>Local LLM server</strong>: llama.cpp with Vulkan GPU acceleration on older hardware, comparing 4-bit and 5-bit GGUF quantizations.</li>
+            <li><strong>Factory simulation</strong>: a 2D tile-based automation game in C++ and SFML with procedural terrain and processing chains.</li>
+            <li><strong>Native ARM64 Snake</strong>: an Android NDK game for arm64-v8a, built and tested on real devices.</li>
           </ul>
         </div>
       </article>
     </section>
 
+    <!-- ======================================================= Available -->
+    <section class="available" id="available" aria-labelledby="available-title">
+      <header class="section-head">
+        <p class="mono label"><span>02</span> Available for</p>
+        <h2 class="section-title" id="available-title">
+          <span class="line"><span class="line-inner" data-words>Co-op terms</span></span>
+          <span class="line"><span class="line-inner" data-words>and <em>small contracts.</em></span></span>
+        </h2>
+      </header>
+
+      <div class="about-grid">
+        <div class="about-prose" data-reveal>
+          <p>
+            I'm looking for co-op terms, and I take small, well-scoped contract jobs in the areas where
+            my projects above already show the work.
+          </p>
+          <p>
+            Send a short note about the device or system, what it should do, and your timeline.
+            I'll tell you honestly whether it's something I can do.
+          </p>
+          <div class="contact-actions">
+            <a class="btn btn-primary" data-magnetic href="mailto:hisvdjjixbd@gmail.com?subject=Project%20inquiry">
+              <span>Email me</span> <span aria-hidden="true">→</span>
+            </a>
+          </div>
+        </div>
+
+        <ol class="pillars">
+          <li data-reveal><span class="mono">i.</span><div><h3>Co-op terms</h3><p>Systems, Android, embedded, or hardware–software integration roles.</p></div></li>
+          <li data-reveal><span class="mono">ii.</span><div><h3>Android &amp; embedded Linux bring-up</h3><p>Getting a kernel, drivers and userspace running on a specific board or phone.</p></div></li>
+          <li data-reveal><span class="mono">iii.</span><div><h3>Kernel &amp; boot work</h3><p>Driver fixes, crash debugging, boot chains, and recovery images.</p></div></li>
+          <li data-reveal><span class="mono">iv.</span><div><h3>Local AI setup</h3><p>Offline speech-to-text and LLM inference on your own hardware.</p></div></li>
+        </ol>
+      </div>
+    </section>
+
     <!-- ======================================================= About -->
     <section class="about" id="about" aria-labelledby="about-title">
       <header class="section-head">
-        <p class="mono label"><span>02</span> About</p>
+        <p class="mono label"><span>03</span> About</p>
         <h2 class="section-title quote" id="about-title">
           <span class="line"><span class="line-inner" data-words>“A real problem is</span></span>
           <span class="line"><span class="line-inner" data-words>a good place <em>to start.”</em></span></span>
@@ -284,7 +391,7 @@
         <div class="about-prose" data-reveal>
           <p>
             I learn fastest when there's a real system in front of me that needs to work. That's what pulled me
-            into rooted Android, custom Linux kernel patches, local LLM servers, and game simulations.
+            into rooted Android, kernel ports and fixes, phone recovery, local AI, and game simulations.
           </p>
           <p>
             I use AI tools to prototype faster and get through unfamiliar frameworks quickly, but I own the
@@ -329,7 +436,7 @@
     <!-- ======================================================= Skills -->
     <section class="skills" id="skills" aria-labelledby="skills-title">
       <header class="section-head">
-        <p class="mono label"><span>03</span> Toolkit</p>
+        <p class="mono label"><span>04</span> Toolkit</p>
         <h2 class="visually-hidden" id="skills-title">Skills</h2>
       </header>
 
@@ -353,25 +460,26 @@
         </div>
         <div data-reveal>
           <p class="mono label-sm">Systems &amp; hardware</p>
-          <p>Android (root / AOSP), Linux kernel, USB HID, USB gadget drivers</p>
+          <p>Android (root / AOSP), Linux kernel bring-up, device tree, USB HID, USB gadget drivers, Qualcomm EDL &amp; Odin recovery</p>
         </div>
         <div data-reveal>
           <p class="mono label-sm">Tools</p>
-          <p>Git &amp; GitHub, GitLab, ADB, llama.cpp, Vulkan, SFML, Material 3, Linux CLI</p>
+          <p>Git &amp; GitHub, GitLab, ADB, Clang/LLVM, Docker, llama.cpp, Vulkan, SFML, Material 3, Linux CLI</p>
         </div>
       </div>
     </section>
 
     <!-- ======================================================= Contact -->
     <section class="contact" id="contact" aria-labelledby="contact-title">
-      <p class="mono label"><span>04</span> Contact</p>
+      <p class="mono label"><span>05</span> Contact</p>
       <h2 class="contact-title" id="contact-title">
         <span class="line"><span class="line-inner" data-words>Let's build</span></span>
         <span class="line"><span class="line-inner" data-words><em>something.</em></span></span>
       </h2>
       <p class="contact-text" data-reveal>
         I'm looking for <strong>co-op positions</strong> and <strong>engineering internships</strong> in systems,
-        Android, or hardware–software integration. I'm also available for small website projects and fixes.
+        Android, or hardware–software integration. I also take <strong>small contracts</strong> in Android and
+        embedded Linux bring-up, kernel and boot work, local AI setup, and small website fixes.
       </p>
       <div class="contact-actions" data-reveal>
         <a class="btn btn-primary" data-magnetic href="mailto:hisvdjjixbd@gmail.com?subject=Hello%20Patrick">

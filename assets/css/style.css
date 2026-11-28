@@ -533,6 +533,7 @@ html.fallback .loader {
 /* ----------------------------------------------------------------- Work */
 
 .work,
+.available,
 .about,
 .skills,
 .contact {
@@ -692,6 +693,25 @@ html.fallback .loader {
 .link-arrow .mono {
   font-size: 13px;
   text-transform: none;
+}
+
+.chapter-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 28px;
+}
+
+.chapter-points strong {
+  color: var(--text);
+  font-weight: 500;
+}
+
+.available .contact-actions {
+  margin-top: 8px;
+}
+
+.available .about-grid {
+  margin-bottom: 0;
 }
 
 /* Screenshot fan */
